@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZENNIVA v3 - İş Takip Paneli</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.2/babel.min.js"></script>
+    <style>
+        :root {
+            --bg: #0c0e16;
+            --gold: #c9a84c;
+            --text: #eef0f8;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'DM Sans', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .demo-container {
+            text-align: center;
+            padding: 40px;
+            max-width: 600px;
+        }
+        h1 {
+            font-family: 'Playfair Display', serif;
+            color: var(--gold);
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+        .subtitle {
+            color: #8b92ad;
+            margin-bottom: 30px;
+        }
+        .login-box {
+            background: #131620;
+            border: 1px solid #262d42;
+            border-radius: 14px;
+            padding: 32px;
+            text-align: left;
+        }
+        .input-group {
+            margin-bottom: 16px;
+        }
+        label {
+            display: block;
+            color: #8b92ad;
+            font-size: 12px;
+            margin-bottom: 6px;
+        }
+        input {
+            width: 100%;
+            padding: 10px 14px;
+            background: #1a1f2e;
+            border: 1px solid #262d42;
+            color: #eef0f8;
+            border-radius: 9px;
+            font-size: 14px;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #c9a84c, #e8c97a);
+            color: #0c0e16;
+            border: none;
+            border-radius: 9px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 15px;
+            margin-top: 10px;
+        }
+        button:hover {
+            opacity: 0.9;
+        }
+        .demo-accounts {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #262d42;
+        }
+        .demo-item {
+            padding: 8px;
+            cursor: pointer;
+            border-radius: 8px;
+            margin-bottom: 4px;
+            transition: background 0.2s;
+        }
+        .demo-item:hover {
+            background: #1a1f2e;
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+    <script type="text/babel">
+        function App() {
+            const [username, setUsername] = React.useState('');
+            const [password, setPassword] = React.useState('');
+            const [message, setMessage] = React.useState('');
+            
+            const users = {
+                'admin': { user: 'ali', pass: '1921992', role: '👑 Admin' },
+                'employee': { user: 'calisan1', pass: '1234', role: '👤 Çalışan' },
+                'customer1': { user: 'ahmed2024', pass: 'ahmed123', role: '🛍 Ahmed (UAE)' },
+                'customer2': { user: 'james_w', pass: 'james123', role: '🛍 James (UK)' }
+            };
+            
+            const handleLogin = () => {
+                if (username === 'ali' && password === '1921992') {
+                    setMessage('✅ Giriş başarılı! Demo panel açılıyor...');
+                } else {
+                    setMessage('❌ Kullanıcı adı veya şifre hatalı');
+                }
+            };
+            
+            const fillCredentials = (user, pass) => {
+                setUsername(user);
+                setPassword(pass);
+            };
+            
+            return (
+                <div className="demo-container">
+                    <h1>ZENNIVA</h1>
+                    <p className="subtitle">İş Takip Paneli v3.0</p>
+                    
+                    <div className="login-box">
+                        <h3 style={{ color: '#c9a84c', marginBottom: 20, fontSize: 18 }}>🔐 Demo Giriş</h3>
+                        
+                        <div className="input-group">
+                            <label>Kullanıcı Adı</label>
+                            <input 
+                                value={username}
+                                onChange={(e) => setUsername(e.target.value)}
+                                placeholder="admin"
+                                onKeyPress={(e) => e.key === 'Enter' && handleLogin()}
+                            />
+                        </div>
+                        
+                        <div className="input-group">
+                            <label>Şifre</label>
+                            <input 
+                                type="password"
+                                value={password}
+                                onChange={(e) => setPassword(e.target.value)}
+                                placeholder="••••••"
+                                onKeyPress={(e) => e.key === 'Enter' && handleLogin()}
+                            />
+                        </div>
+                        
+                        {message && (
+                            <div style={{ 
+                                color: message.includes('✅') ? '#2dd4a0' : '#f06070',
+                                fontSize: 13,
+                                marginBottom: 10
+                            }}>
+                                {message}
+                            </div>
+                        )}
+                        
+                        <button onClick={handleLogin}>
+                            🚀 Giriş Yap
+                        </button>
+                        
+                        <div className="demo-accounts">
+                            <div style={{ color: '#8b92ad', fontSize: 12, marginBottom: 10 }}>
+                                Demo Hesaplar (tıklayarak doldurun):
+                            </div>
+                            {Object.entries(users).map(([key, { user, pass, role }]) => (
+                                <div 
+                                    key={key}
+                                    className="demo-item"
+                                    onClick={() => fillCredentials(user, pass)}
+                                >
+                                    <span style={{ color: '#8b92ad' }}>{role}</span>
+                                    <span style={{ color: '#c9a84c', marginLeft: 10, fontSize: 12 }}>{user}</span>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                </div>
+            );
+        }
+        
+        ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+    </script>
+</body>
+</html>
